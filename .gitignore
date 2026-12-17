@@ -50,3 +50,6 @@ next-env.d.ts
 
 # worktree
 .claude/worktrees
+
+# 로컬 항공권 검색 중간 결과
+.flight-reports/

@@ -14,6 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
+      daily_flight_fares: {
+        Row: {
+          day: string
+          checked_at: string
+          state: string
+          request_token: string | null
+          report: {
+            note: string
+            coverage: string[]
+            options: {
+              source: string
+              airport: string
+              outbound: string
+              inbound: string
+              groupA: number
+              groupB: number
+              total: number
+            }[]
+          } | null
+          total: number | null
+          airport: string | null
+          outbound: string | null
+          inbound: string | null
+        }
+        Insert: { day: string }
+        Update: Partial<Database['public']['Tables']['daily_flight_fares']['Row']>
+        Relationships: []
+      }
       news_reads: {
         Row: { member_id: string; kind: string; news_id: string; read_at: string }
         Insert: { member_id: string; kind: string; news_id: string; read_at?: string }
