@@ -18,9 +18,9 @@ bun --env-file=.env.local scripts/seed-family-login.ts
 
 ## 준비 체크 리스트
 
-공동·가족·개별 완료 상태는 `preparation_shared_checks`, `preparation_family_checks`, `preparation_personal_checks`에 저장한다. 아직 행이 없는 항목은 미완료다. 가족 항목은 가족 ID와 항목 ID의 조합으로 저장하므로 같은 가족의 여러 구성원이 체크해도 집계가 중복되지 않는다.
+준비 완료 상태는 `preparation_shared_checks`에 공동 항목별 한 건으로 저장한다. 항공편·숙소·일정·여권·오사카 주유 패스의 다섯 항목이며 김영욱만 체크·해제한다. 다른 구성원은 저장 상태를 읽고 의견을 남긴다. 완료 상태는 홈에서도 같은 기준으로 집계한다.
 
-공동 항목은 김영욱만, 가족 항목은 같은 가족 구성원 누구나, 개별 항목은 본인만 변경한다. 대상 가족·구성원 ID는 클라이언트 입력 대신 서버에서 확인한 로그인 세션으로 결정한다. 공동 의견은 `preparation_comments`에 주제별로 저장한다. 모든 새 테이블은 RLS를 활성화하고 브라우저의 직접 접근을 차단한다.
+여권은 기존 개인 체크에서 공동 체크로 이동했으며 미완료로 시작한다. 이전 `preparation_family_checks`와 `preparation_personal_checks` 기록은 보존하지만 앱에서는 더 이상 조회·집계·변경하지 않는다. 의견은 `preparation_comments`에 주제별로 저장한다. 모든 테이블의 RLS와 브라우저 직접 접근 차단을 유지한다.
 
 ## 대한항공 가족 왕복 운임
 

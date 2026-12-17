@@ -10,7 +10,7 @@ import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from '@/components/u
 import type { News } from '@/features/news';
 
 type Item = { id: string; title: string; emoji: string; completed: number; total: number };
-type Progress = Record<'shared' | 'family' | 'personal', { completed: number; total: number }>;
+type Progress = Record<'shared', { completed: number; total: number }>;
 const date = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 function countdown() {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
@@ -24,7 +24,7 @@ export function HomeDashboard({ progress, items, news, topics }: {
   const [filter, setFilter] = useState('all');
   const [day, setDay] = useState('');
   useEffect(() => { const update = () => setDay(countdown()); update(); const timer = setInterval(update, 30000); return () => clearInterval(timer); }, []);
-  const groups = [ ['shared', '🤝', '공동 준비', '항목'], ['family', '🏡', '가족 준비', '체크'], ['personal', '🎒', '개별 준비', '체크'] ] as const;
+  const groups = [ ['shared', '🤝', '공동 준비', '항목'] ] as const;
   const visible = news.filter(row => filter === 'all' || row.kind === filter);
   return <div className="flex flex-col gap-7">
     <section className="relative isolate overflow-hidden rounded-2xl border bg-muted px-5 py-5">
@@ -36,7 +36,7 @@ export function HomeDashboard({ progress, items, news, topics }: {
       {groups.map(([key, emoji, title, unit]) => { const value = progress[key]; return <Card key={key} className="rounded-xl">
         <CardHeader><div className="flex items-center justify-between gap-3"><CardTitle><h3 className="flex items-center gap-2 text-base font-bold"><span aria-hidden="true">{emoji}</span>{title}</h3></CardTitle><p className="whitespace-nowrap text-xl font-bold tabular-nums">{value.completed}<span className="ml-1 text-xs font-normal text-muted-foreground">/ {value.total} {unit}</span></p></div></CardHeader>
         <CardContent className="flex flex-col gap-3"><div className="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={title} aria-valuenow={value.completed} aria-valuemin={0} aria-valuemax={value.total}><div className="h-full rounded-full bg-primary" style={{ width: `${value.total ? value.completed / value.total * 100 : 0}%` }} /></div>
-          {key === 'shared' ? <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">{items[key].map(item => <span key={item.id}>{item.completed ? '✓' : '○'} {item.title}</span>)}</div> : <details><summary className="cursor-pointer text-xs text-muted-foreground">{items[key].length}개 항목 × {items[key][0]?.total ?? 0}{key === 'family' ? '가족' : '명'}</summary><ul className="mt-3 flex flex-col gap-2">{items[key].map(item => <li key={item.id} className="flex justify-between gap-2 text-xs"><span>{item.emoji} {item.title}</span><span>{item.completed}/{item.total}{key === 'family' ? '가족' : '명'}</span></li>)}</ul></details>}
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">{items[key].map(item => <span key={item.id}>{item.completed ? '✓' : '○'} {item.title}</span>)}</div>
         </CardContent></Card>; })}
     </section>
     <section aria-labelledby="news-heading" className="flex flex-col gap-3"><div className="flex items-center gap-2"><h2 id="news-heading" className="text-lg font-bold">아직 못 본 새 소식</h2>{news.length > 0 && <Badge variant="secondary">{news.length}</Badge>}</div><p className="text-xs text-muted-foreground">가족 이야기와 준비 의견, 새 여행 정보를 확인해요.</p>
